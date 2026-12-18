@@ -2,7 +2,6 @@ import { timingSafeEqual } from 'node:crypto';
 
 const REPO = process.env.GITHUB_REPOSITORY || 's-os-agency/SS-agentic-ai-factory';
 const WORKFLOW = 'agents.yml';
-const MAX_TASK = 500;
 
 function safeEqual(a, b) {
   const x = Buffer.from(String(a));
@@ -41,13 +40,6 @@ export default async function handler(request, response) {
 
   const property = String(body.property || 'all');
   const task = String(body.task || '');
-  if (!/^(all|#\d{1,6})$/.test(property)) {
-    return response.status(400).json({ ok: false, error: 'invalid_property' });
-  }
-  if (task.length > MAX_TASK) {
-    return response.status(400).json({ ok: false, error: 'task_too_long', max: MAX_TASK });
-  }
-
   const githubResponse = await fetch(
     `https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,
     {
