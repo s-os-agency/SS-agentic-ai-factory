@@ -31,7 +31,7 @@ Use Stagehand when an agent needs resilient higher-level browser actions or a Br
 
 ## Human authentication handoff
 
-Login, UAE Pass, OTP, MFA, passkey, CAPTCHA, and other user-presence gates are **handoff points**, not failures. The browser worker must pause without fabricating credentials, expose the interactive session through the configured operator channel, allow the owner to approve/authenticate, and then continue in the same session.
+Login, UAE Pass, OTP, MFA, passkey, CAPTCHA, and other user-presence requirements are **handoff points**, not failures. The browser worker must pause without fabricating credentials, expose the interactive session through the configured operator channel, allow the owner to approve/authenticate, and then continue in the same session.
 
 The browser worker must never commit, log, echo, or persist passwords, OTPs, passkeys, session cookies, API keys, or other secrets. Browserbase/model credentials are injected only when the agent runs and are not part of this repository.
 
