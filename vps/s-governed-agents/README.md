@@ -33,7 +33,7 @@ Through the reverse proxy:
 
 ## Management baseline
 
-- External/write actions are approval-gated by default.
+- The configured service defaults restrict external and write operations; routine authorized work does not require a separate project-wide approval.
 - Direct routing is disabled by default.
 - Secrets are not returned by any service address.
 - There is no arbitrary shell service address.
