@@ -130,11 +130,11 @@ async function runPortfolioOrchestrator() {
     generated_at: new Date().toISOString(),
     policy: {
       duplicate_infrastructure: 'deny_when_existing_component_works',
-      worker_identity: 'passport_required',
-      owner_access: 'required_for_done',
-      external_write: 'owner_gate',
-      destructive_action: 'owner_gate',
-      financial_action: 'owner_gate'
+      worker_identity: 'assigned_worker_identity',
+      owner_access: 'only_for_actual_owner_decisions',
+      external_write: 'action_specific_authorization',
+      destructive_action: 'action_specific_authorization',
+      financial_action: 'action_specific_authorization'
     },
     totals,
     portfolio
@@ -151,7 +151,7 @@ async function runPortfolioOrchestrator() {
       output: {
         current_priority: portfolio.slice(0, 4).map((item) => item.company),
         totals,
-        note: 'Dispatch against existing company projects and passported workers; owner-gated actions remain protected.'
+        note: 'Dispatch independent work against existing company projects and assigned workers; seek action-specific authorization only where necessary.'
       },
       started_at: new Date().toISOString()
     }),
@@ -165,7 +165,7 @@ async function runPortfolioOrchestrator() {
     updateTask(mission.id, 'owner_review', {
       status: 'TODO',
       output: {
-        acceptance_rule: 'Only surface items that have execution evidence and a direct owner-facing access link.'
+        acceptance_rule: 'Surface only matters that actually need an owner decision; independent work continues.'
       }
     })
   ]);
