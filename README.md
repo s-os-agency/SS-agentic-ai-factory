@@ -1,5 +1,8 @@
 # S/ Agentic AI Factory
 
+[MotionSites showcase (HTML)](./showcase.html) — interactive repository front door.
+
+
 Execution-first agent factory by **S/Agency**. Agents run real workflows, and every claim is backed by logs.
 
 ## Principles
